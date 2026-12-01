@@ -40,6 +40,14 @@ services:
       timeout: 2s
       retries: 12
       start_period: 3s
+  tests:
+    <<: *runtime
+    container_name: ${COMPOSE_PROJECT_NAME:-yangyang-bicycle-truing-theilsen}-tests
+    command: ["python", "-m", "pytest", "-q"]
+    profiles: ["test"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
   db:
     image: postgres:16-alpine
     container_name: ${COMPOSE_PROJECT_NAME:-yangyang-bicycle-truing-theilsen}-db
